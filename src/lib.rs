@@ -191,13 +191,10 @@ impl <T, const N: usize> IndexMut<usize> for HeapArray<T, N> {
 impl <T, const N: usize> IntoIterator for HeapArray<T, N> {
     type Item = T;
 
-    type IntoIter = <[T; N] as IntoIterator>::IntoIter;
+    type IntoIter = <Box<[T; N]> as IntoIterator>::IntoIter;
 
     fn into_iter(self) -> Self::IntoIter {
-        // This moves the whole array from heap to the stack and is extremely inefficient.
-        // After <https://github.com/rust-lang/rust/pull/134021> is merged, this could use
-        // `<Box<[T; N]> as IntoIterator>::IntoIter`, which keeps the array in place.
-        (*self.data).into_iter()
+        IntoIterator::into_iter(self.data)
     }
 }
 
@@ -458,10 +455,10 @@ impl <T, const M: usize, const N: usize> IndexMut<usize> for HeapArray2D<T, M, N
 impl <T, const M: usize, const N: usize> IntoIterator for HeapArray2D<T, M, N> {
     type Item = [T; M];
 
-    type IntoIter = <[[T; M]; N] as IntoIterator>::IntoIter;
+    type IntoIter = <Box<[[T; M]; N]> as IntoIterator>::IntoIter;
 
     fn into_iter(self) -> Self::IntoIter {
-        (*self.data).into_iter()
+        IntoIterator::into_iter(self.data)
     }
 }
 
@@ -734,10 +731,10 @@ impl <T, const L: usize, const M: usize, const N: usize> IndexMut<usize> for Hea
 impl <T, const L: usize, const M: usize, const N: usize> IntoIterator for HeapArray3D<T, L, M, N> {
     type Item = [[T; L]; M];
 
-    type IntoIter = <[[[T; L]; M]; N] as IntoIterator>::IntoIter;
+    type IntoIter = <Box<[[[T; L]; M]; N]> as IntoIterator>::IntoIter;
 
     fn into_iter(self) -> Self::IntoIter {
-        (*self.data).into_iter()
+        IntoIterator::into_iter(self.data)
     }
 }
 
@@ -834,6 +831,35 @@ impl <T, const L: usize, const M: usize, const N: usize> From<Box<[[[T; L]; M]; 
 #[cfg(test)]
 mod tests {
     use crate::{HeapArray, HeapArray2D, HeapArray3D};
+
+    #[test]
+    fn consuming_iterator_keeps_the_heap_allocation() {
+        let array: HeapArray<usize, 1024> = HeapArray::from_fn(|i| i);
+        let ptr = array.as_ptr();
+        let mut iter = array.into_iter();
+        assert_eq!(iter.as_slice().as_ptr(), ptr);
+        assert_eq!(iter.next(), Some(0));
+        assert_eq!(iter.next_back(), Some(1023));
+        assert_eq!(iter.len(), 1022);
+    }
+
+    #[test]
+    fn consuming_multidimensional_arrays_yields_rows_and_planes() {
+        let rows = HeapArray2D::from([[1, 2], [3, 4]]);
+        let ptr = rows.data.as_ptr();
+        let mut iter = rows.into_iter();
+        assert_eq!(iter.as_slice().as_ptr(), ptr);
+        assert_eq!(iter.next(), Some([1, 2]));
+        assert_eq!(iter.next(), Some([3, 4]));
+
+        let planes = HeapArray3D::from([[[1], [2]], [[3], [4]]]);
+        let ptr = planes.data.as_ptr();
+        let mut iter = planes.into_iter();
+        assert_eq!(iter.as_slice().as_ptr(), ptr);
+        assert_eq!(iter.next(), Some([[1], [2]]));
+        assert_eq!(iter.next(), Some([[3], [4]]));
+    }
+
 
     #[test]
     fn test_from_fn() {

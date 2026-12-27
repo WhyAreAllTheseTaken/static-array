@@ -5,6 +5,7 @@ authors = [
     "WhyAreAllTheseTaken <48136416+WhyAreAllTheseTaken@users.noreply.github.com>"
 ]
 edition = "2021"
+rust-version = "1.99"
 resolver = "2"
 description = "A no-std rust crate providing a heap-allocated non-resizable type-checked array."
 homepage = "https://github.com/Tomaso2468/static-array"
