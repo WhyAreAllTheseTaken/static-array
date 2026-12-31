@@ -1,3 +1,16 @@
+<a name="v0.6.0"></a>
+# [Static Array Version 0.6.0 (v0.6.0)](https://github.com/Tomaso2468/static-array/releases/tag/v0.6.0) - 31 December 2026
+
+## What's Changed
+* Migrated to Rust 2024.
+* Minimum Rust Version is now 1.99.
+* Keep heap arrays in place during consuming iteration by @eightman999 in https://github.com/WhyAreAllTheseTaken/static-array/pull/4
+
+## New Contributors
+* @eightman999 made their first contribution in https://github.com/WhyAreAllTheseTaken/static-array/pull/4
+
+**Full Changelog**: https://github.com/WhyAreAllTheseTaken/static-array/compare/v0.5.2...v0.6.0
+
 <a name="v0.5.2"></a>
 # [Static Array Version 0.5.2 (v0.5.2)](https://github.com/Tomaso2468/static-array/releases/tag/v0.5.2) - 25 June 2026
 
