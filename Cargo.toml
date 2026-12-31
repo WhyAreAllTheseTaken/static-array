@@ -1,15 +1,14 @@
 [package]
 name = "static-array"
-version = "0.5.2"
+version = "0.6.0"
 authors = [
     "WhyAreAllTheseTaken <48136416+WhyAreAllTheseTaken@users.noreply.github.com>"
 ]
-edition = "2021"
+edition = "2024"
 rust-version = "1.99"
-resolver = "2"
+resolver = "3"
 description = "A no-std rust crate providing a heap-allocated non-resizable type-checked array."
-homepage = "https://github.com/Tomaso2468/static-array"
-repository = "https://github.com/Tomaso2468/static-array"
+repository = "https://github.com/WhyAreAllTheseTaken/static-array"
 keywords = ["array", "static", "heap", "allocation"]
 categories = ["no-std"]
 readme = "README.md"

@@ -70,7 +70,7 @@ pub struct HeapArray<T, const N: usize> {
 
 impl <T, const N: usize> HeapArray<T, N> {
     /// Allocates the heap array for this type.
-    unsafe fn alloc_array() -> NonNull<[T; N]> {
+    unsafe fn alloc_array() -> NonNull<[T; N]> { unsafe {
         let layout = Layout::new::<[T; N]>();
         
         let pointer = alloc(layout);
@@ -80,7 +80,7 @@ impl <T, const N: usize> HeapArray<T, N> {
         } else {
             NonNull::new_unchecked(pointer as *mut [T; N])
         }
-    }
+    }}
 
     /// Creates a new `HeapArray` by calling a function at each index.
     ///
@@ -129,11 +129,11 @@ impl <T, const N: usize> HeapArray<T, N> {
     /// - The pointer must point to a region of memory at least as large as the array size.
     /// - The portion of the region pointed to by the pointer must be initialised up to the length
     /// of the array.
-    pub unsafe fn from_raw(pointer: *mut T) -> Self {
+    pub unsafe fn from_raw(pointer: *mut T) -> Self { unsafe {
         Self {
             data: Box::from_raw(pointer as *mut [T; N])
         }
-    } 
+    }} 
 
     /// Returns a raw pointer to the data contained in this array
     pub fn as_ptr(&self) -> *const T {
@@ -321,7 +321,7 @@ pub struct HeapArray2D<T, const M: usize, const N: usize> {
 
 impl <T, const M: usize, const N: usize> HeapArray2D<T, M, N> {
     /// Allocates the heap array for this type.
-    unsafe fn alloc_array() -> NonNull<[[T; M]; N]> {
+    unsafe fn alloc_array() -> NonNull<[[T; M]; N]> { unsafe {
         let layout = Layout::new::<[[T; M]; N]>();
         
         let pointer = alloc(layout);
@@ -331,7 +331,7 @@ impl <T, const M: usize, const N: usize> HeapArray2D<T, M, N> {
         } else {
             NonNull::new_unchecked(pointer as *mut [[T; M]; N])
         }
-    }
+    }}
 
     /// Creates a new `HeapArray2D` by calling a function at each index.
     ///
@@ -388,11 +388,11 @@ impl <T, const M: usize, const N: usize> HeapArray2D<T, M, N> {
     /// - The pointer must point to a region of memory at least as large as the array size.
     /// - The portion of the region pointed to by the pointer must be initialised up to the length
     /// of the array.
-    pub unsafe fn from_raw(pointer: *mut T) -> Self {
+    pub unsafe fn from_raw(pointer: *mut T) -> Self { unsafe {
         Self {
             data: Box::from_raw(pointer as *mut [[T; M]; N])
         }
-    } 
+    }} 
 
     /// Returns a raw pointer to the data contained in this array
     pub fn as_ptr(&self) -> *const T {
@@ -586,7 +586,7 @@ pub struct HeapArray3D<T, const L: usize, const M: usize, const N: usize> {
 
 impl <T, const L: usize, const M: usize, const N: usize> HeapArray3D<T, L, M, N> {
     /// Allocates the heap array for this type.
-    unsafe fn alloc_array() -> NonNull<[[[T; L]; M]; N]> {
+    unsafe fn alloc_array() -> NonNull<[[[T; L]; M]; N]> { unsafe {
         let layout = Layout::new::<[[[T; L]; M]; N]>();
         
         let pointer = alloc(layout);
@@ -596,7 +596,7 @@ impl <T, const L: usize, const M: usize, const N: usize> HeapArray3D<T, L, M, N>
         } else {
             NonNull::new_unchecked(pointer as *mut [[[T; L]; M]; N])
         }
-    }
+    }}
 
     /// Creates a new `HeapArray3D` by calling a function at each index.
     ///
@@ -659,11 +659,11 @@ impl <T, const L: usize, const M: usize, const N: usize> HeapArray3D<T, L, M, N>
     /// - The pointer must point to a region of memory at least as large as the array size.
     /// - The portion of the region pointed to by the pointer must be initialised up to the length
     /// of the array.
-    pub unsafe fn from_raw(pointer: *mut T) -> Self {
+    pub unsafe fn from_raw(pointer: *mut T) -> Self { unsafe {
         Self {
             data: Box::from_raw(pointer as *mut [[[T; L]; M]; N])
         }
-    } 
+    }} 
 
     /// Returns a raw pointer to the data contained in this array
     pub fn as_ptr(&self) -> *const T {
